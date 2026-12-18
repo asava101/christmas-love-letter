@@ -12,9 +12,29 @@
 
 ```bash
 npm install
-mkdir -p output
-npm run build   # 生成 index.html，双击即可打开
+npm run build   # 生成 dist/index.html，双击即可打开
 ```
+
+## 部署到 Vercel
+
+项目已内置 Vercel 构建配置，仓库里有两种导入方式，任选其一：
+
+1. **把本目录（`christmas-love-letter-main`）作为仓库根**：在 Vercel
+   导入仓库后无需任何额外设置，直接 Deploy。`vercel.json` 会执行
+   `npm run build`，并把 `dist/` 作为静态输出目录。
+2. **把上层目录（含本目录的仓库）作为根**：上层目录的 `vercel.json`
+   会把构建转发到本目录，产物路径指向 `christmas-love-letter-main/dist`。
+
+也可以用命令行直接部署：
+
+```bash
+npm i -g vercel
+vercel          # 首次部署，按提示登录并关联项目
+vercel --prod   # 发布到生产环境
+```
+
+构建产物是单个自包含的 `dist/index.html`（字体、音效、信纸、手写字库
+全部内嵌），Vercel 只做静态托管，不需要 Serverless Function 或数据库。
 
 ## 写你自己的信
 
@@ -24,7 +44,7 @@ npm run build   # 生成 index.html，双击即可打开
 <script id="personal" type="application/json">null</script>
 ```
 
-换成你的内容（改完重新构建，或直接改构建好的 index.html 里同一处）：
+换成你的内容（改完重新构建，或直接改构建好的 `dist/index.html` 里同一处）：
 
 ```html
 <script id="personal" type="application/json">
@@ -55,6 +75,7 @@ npm run build   # 生成 index.html，双击即可打开
 - `assets/` 音乐、信纸、手写字库、图标（二进制素材以 `.b64`
   文本存放，构建脚本自动解码）
 - `tools/pack.cjs` 把所有资源内嵌打包成单个 HTML
+- `vercel.json` Vercel 构建与静态输出配置（构建产物输出到 `dist/`）
 
 ## 授权
 

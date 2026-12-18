@@ -24,7 +24,12 @@ const html=embeddedIcons(read("src/page.html"))
   .replace("/*SCRIPT*/",()=>source)
   .replace("</body>",()=>"<sc"+"ript type=\"text/plain\" id=\"licenses\">"+notices+"</scr"+"ipt>\n</body>");
 if(require.main===module){
- fs.writeFileSync("index.html",html);
- console.log(Buffer.byteLength(html),"bytes");
+ // 可选参数：输出目录（默认当前目录，Vercel 构建传入 dist）
+ const path=require("node:path");
+ const outDir=path.resolve(process.argv[2]||".");
+ fs.mkdirSync(outDir,{recursive:true});
+ const outFile=path.join(outDir,"index.html");
+ fs.writeFileSync(outFile,html);
+ console.log(Buffer.byteLength(html),"bytes ->",outFile);
 }
 module.exports={read,styles,notices,modules,b64,icons,embeddedIcons};

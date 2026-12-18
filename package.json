@@ -3,7 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild src/main.js --bundle --minify --target=es2020 --outfile=output/scene.js && node tools/pack.cjs"
+    "build": "esbuild src/main.js --bundle --minify --target=es2020 --outfile=output/scene.js && node tools/pack.cjs dist"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.1",
